@@ -1,50 +1,146 @@
-# Welcome to your Expo app 👋
+# 🦉 Знание Севера — Мобильное приложение
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Мобильное приложение компании **"Знание Севера"** для iOS и Android. Портал услуг, проектов и контактной информации компании.
 
-## Get started
+## 📱 Функциональность
 
-1. Install dependencies
+- ✅ **Главная страница** — обзор компании, статистика, услуги и проекты
+- ✅ **Услуги** — полный список всех предоставляемых услуг
+- ✅ **Проекты** — реализованные кейсы с описанием и ссылками
+- ✅ **Контакты** — информация о компании, способы связи, FAQ
+- ✅ **Поддержка тем** — светлый и тёмный режимы
+- ✅ **Адаптивный дизайн** — оптимизировано для всех размеров экранов
 
-   ```bash
-   npm install
-   ```
+## 🚀 Быстрый старт
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### Установка зависимостей
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Запуск приложения (локально)
+```bash
+npx expo start
+```
 
-## Learn more
+**Варианты запуска:**
+- Отсканируйте QR-код в **Expo Go** (Android/iOS)
+- Нажмите `a` для **Android эмулятора**
+- Нажмите `i` для **iOS симулятора** (только macOS)
+- Нажмите `w` для **Web версии**
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📦 Сборка APK (Android)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 1. Собрать APK через облачную сборку EAS
+```bash
+eas build --platform android --profile preview
+```
 
-## Join the community
+### 2. Получить готовый APK
+Скачайте APK файл со ссылки, которую предоставит EAS
 
-Join our community of developers creating universal apps.
+### 3. Установить на телефон
+- Перенесите APK на Android устройство
+- Откройте файл и установите приложение
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🍎 iOS (Expo Go)
+
+Самый простой способ — использовать **Expo Go**:
+
+1. Установите **Expo Go** из App Store
+2. Запустите `npx expo start`
+3. Отсканируйте QR-код камерой
+4. Приложение откроется в Expo Go
+
+## 📁 Структура проекта
+
+```
+MobileApp/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx          # Навигация (табы)
+│   │   ├── index.tsx            # Главная страница
+│   │   ├── services.tsx         # Услуги
+│   │   ├── projects.tsx         # Проекты
+│   │   └── contacts.tsx         # Контакты
+│   ├── _layout.tsx              # Корневой layout
+│   └── modal.tsx                # Модальное окно
+├── components/
+│   ├── themed-*.tsx             # Компоненты с поддержкой тем
+│   ├── company-logo.tsx         # Логотип совы
+│   └── ui/                      # UI компоненты
+├── constants/
+│   ├── theme.ts                 # Цвета и стили
+│   └── content.ts               # Контент приложения
+├── assets/images/
+│   └── znanie severa.png        # Логотип компании
+└── eas.json                     # Конфиг EAS Build
+```
+
+## 🎨 Кастомизация контента
+
+Все тексты и данные находятся в **[constants/content.ts](constants/content.ts)**:
+
+```typescript
+export const SERVICES = [...]  // Услуги
+export const PROJECTS = [...]  // Проекты
+export const FAQ = [...]       // Вопросы-ответы
+```
+
+Отредактируйте этот файл для изменения контента.
+
+## 🎨 Стили
+
+Цвета и стили находятся в **[constants/theme.ts](constants/theme.ts)**.
+
+Главные стили компонентов:
+- [app/(tabs)/index.tsx](app/%28tabs%29/index.tsx) — главная страница
+- [app/(tabs)/services.tsx](app/%28tabs%29/services.tsx) — услуги
+- [app/(tabs)/projects.tsx](app/%28tabs%29/projects.tsx) — проекты
+- [app/(tabs)/contacts.tsx](app/%28tabs%29/contacts.tsx) — контакты
+
+## 🔧 Технологии
+
+- **React Native** — кросс-платформенная разработка
+- **Expo** — фреймворк для React Native
+- **Expo Router** — навигация на основе файловой системы
+- **TypeScript** — типизация
+- **React 19.1.0** — последняя версия React
+
+## 📋 Требования
+
+- **Node.js** ≥ 14
+- **npm** или **yarn**
+- Для iOS: Xcode (на macOS)
+- Для Android: Android Studio (опционально)
+
+## 🔌 Зависимости
+
+```json
+{
+  "expo": "~54.0.33",
+  "expo-router": "~6.0.23",
+  "react-native": "0.81.5",
+  "react": "19.1.0",
+  "@react-navigation/bottom-tabs": "^7.4.0"
+}
+```
+
+## 📞 Контакты
+
+- 📧 **Email**: raz_etka_2010@mail.ru
+- 💬 **Telegram**: @znaniesevera
+- 📱 **Телефон**: +7 (937) 094-84-23
+- ⏰ **Время работы**: Пн-Пт: 9:00-18:00
+
+## 📄 Лицензия
+
+Все права защищены © 2026 Корпорация "Знание Севера"
+
+## 🤝 Контрибьютинг
+
+Для предложений и ошибок пишите в Telegram: [@znaniesevera](https://t.me/znaniesevera)
+
+---
+
+**Создано с ❤️ для Знание Севера**
